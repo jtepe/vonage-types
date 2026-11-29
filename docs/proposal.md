@@ -39,7 +39,9 @@ Preserve string-valued wire fields even when they look numeric: SMS `count_total
 
 ## Inbound RCS and message updates
 
-Use a separate inbound RCS payload family. The end user is now `from`, and the agent is `to`. Preserve `message_uuid`, `timestamp`, and optional `context_status`. Support `text`, `image`, `audio`, `video`, `vcard`, `file`, `location`, `reply`, and `button`. In particular, model `location.lat` / `long`, `reply.id` / `title`, and `button.payload` / `text`. This lets a test send an outbound suggestion and receive its `postback_data` in an inbound `button.payload`.
+When a customer sends an RCS message to the business’s RCS agent, the Telekom API notifies the application by sending an inbound-message webhook. The webhook travels **API → application**; its JSON fields describe the **customer → business** message: `from` is the customer’s phone number and `to` is the business’s RCS agent ID.
+
+Use a separate inbound RCS payload family. Preserve `message_uuid`, `timestamp`, and optional `context_status`. Support `text`, `image`, `audio`, `video`, `vcard`, `file`, `location`, `reply`, and `button`. In particular, model `location.lat` / `long`, `reply.id` / `title`, and `button.payload` / `text`. This lets a test send an outbound suggestion and receive its `postback_data` in an inbound `button.payload`.
 
 An update has its UUID in the path and only `status` in the body:
 
